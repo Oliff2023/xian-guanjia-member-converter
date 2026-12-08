@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "闲管家会员换算",
+  "short_name": "会员换算",
+  "description": "会员到期日、剩余权益和版本转换计算器",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f7f8",
+  "theme_color": "#17364b",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

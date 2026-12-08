@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#17364b">
+    <meta name="description" content="按会员到期日和年费比例，换算当前及转换后的剩余天数、月份和金额。">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="./styles.css">
+    <title>闲管家会员换算</title>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M9 13.5c0-2.2 1.8-4 4-4h22c2.2 0 4 1.8 4 4v21c0 2.2-1.8 4-4 4H13c-2.2 0-4-1.8-4-4v-21Z" fill="currentColor"/>
+            <path d="M15 18h12M15 24h18M15 30h9" stroke="#17364B" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="34" cy="32" r="5" fill="#D8EF73"/>
+          </svg>
+        </div>
+        <div>
+          <p class="brand-name">闲管家</p>
+          <h1>会员换算</h1>
+        </div>
+        <span class="offline-tag" id="offlineTag"><span class="status-dot"></span><span id="offlineStatus">本机计算</span></span>
+      </header>
+
+      <main>
+        <section class="entry-section" aria-labelledby="entryTitle">
+          <div class="section-heading">
+            <div>
+              <span class="section-index">输入</span>
+              <h2 id="entryTitle">当前会员</h2>
+            </div>
+            <button class="text-button" type="button" id="clearDate">清除日期</button>
+          </div>
+
+          <div class="entry-grid">
+            <label class="field field-plan" for="currentPlan">
+              <span class="field-label">会员版本</span>
+              <select id="currentPlan" name="currentPlan">
+                <option value="advanced">高级版</option>
+                <option value="platinum">铂金版</option>
+              </select>
+            </label>
+            <label class="field field-date" for="expiryDate">
+              <span class="field-label">有效期至</span>
+              <input id="expiryDate" name="expiryDate" type="date" autocomplete="off">
+            </label>
+          </div>
+          <p class="field-note">按手机本地日期计算。到期日当天显示 0 天，过期也按 0 天计。</p>
+        </section>
+
+        <section class="current-section" aria-labelledby="currentTitle">
+          <div class="section-heading compact-heading">
+            <div>
+              <span class="section-index">当前权益</span>
+              <h2 id="currentTitle"><span id="currentPlanName">高级版</span>剩余价值</h2>
+            </div>
+          </div>
+          <div class="current-strip" aria-live="polite" aria-atomic="true">
+            <div class="stat-cell">
+              <span class="stat-label">剩余天数</span>
+              <strong class="stat-value" id="currentDays">—</strong>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label">剩余月份</span>
+              <strong class="stat-value" id="currentMonths">—</strong>
+            </div>
+            <div class="stat-cell stat-cell-price">
+              <span class="stat-label">月费</span>
+              <strong class="stat-value" id="currentMonthlyPrice">¥9</strong>
+            </div>
+            <div class="stat-cell stat-cell-total">
+              <span class="stat-label">金额估算</span>
+              <strong class="stat-value" id="currentAmount">—</strong>
+            </div>
+          </div>
+        </section>
+
+        <div class="exchange-rule" aria-hidden="true">
+          <span class="exchange-line"></span>
+          <span class="exchange-stamp">等值换算</span>
+          <span class="exchange-line"></span>
+        </div>
+
+        <section class="target-section" aria-labelledby="targetTitle">
+          <div class="target-topline">
+            <div>
+              <span class="target-label">转换为</span>
+              <h2 id="targetTitle"><span id="targetPlanName">铂金版</span></h2>
+            </div>
+            <div class="target-price"><span id="targetMonthlyPrice">¥14</span><small>/ 月</small></div>
+          </div>
+
+          <div class="target-main" aria-live="polite" aria-atomic="true">
+            <span class="target-amount-label">转换后金额估算</span>
+            <strong id="targetAmount">—</strong>
+          </div>
+          <div class="target-details">
+            <div><span>剩余天数</span><strong id="targetDays">—</strong></div>
+            <div><span>剩余月份</span><strong id="targetMonths">—</strong></div>
+            <div><span>月费</span><strong id="targetMonthlyPriceDetail">¥14</strong></div>
+          </div>
+          <p class="target-empty" id="emptyMessage">选择会员版本并填写到期日，查看换算结果。</p>
+        </section>
+
+        <details class="method-note">
+          <summary>查看换算规则</summary>
+          <p>当前权益金额按剩余月份 × 当前月费估算。转换天数按当前剩余天数 × 当前年费 ÷ 目标年费计算，并四舍五入到整天。1 个月按 365 ÷ 12 天折算，月份显示两位小数。</p>
+          <p>年费：高级版 ¥117，铂金版 ¥168。月费：高级版 ¥9，铂金版 ¥14。</p>
+        </details>
+      </main>
+
+      <footer class="page-footer">
+        <span>计算在此设备上完成</span>
+        <span id="saveStatus">日期会保存在本机浏览器</span>
+      </footer>
+    </div>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
